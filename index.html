@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Websuite Class</title>
+<meta name="description" content="Kelas online yang mengajarkan cara membuat landing page dan website dengan AI. Materi lengkap dari riset, copywriting, desain, hingga publish.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Websuite Class">
+<meta property="og:description" content="Kelas online yang mengajarkan cara membuat landing page dan website dengan AI. Materi lengkap dari riset, copywriting, desain, hingga publish.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Websuite Class">
+<meta name="twitter:description" content="Kelas online yang mengajarkan cara membuat landing page dan website dengan AI. Materi lengkap dari riset, copywriting, desain, hingga publish.">
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            /* Colors */
+            --primary: #0066FF;
+            --primary-dark: #0052cc;
+            --secondary: #1E293B;
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --text-main: #334155;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --success: #16A34A;
+            --warning: #F59E0B;
+            --danger: #DC2626;
+
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 6rem;
+
+            /* Typography */
+            --font-family: 'Inter', sans-serif;
+        }
+
+        /* Reset & Base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-main);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        /* Accessibility Focus */
+        *:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--secondary);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; }
+        h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -0.01em; margin-bottom: var(--space-sm); }
+        h3 { font-size: clamp(1.25rem, 3vw, 1.5rem); margin-bottom: var(--space-xs); }
+        
+        p { margin-bottom: var(--space-sm); }
+        
+        .text-lead { font-size: 1.125rem; color: var(--text-muted); }
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary); }
+
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: var(--space-lg) 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+            min-height: 56px; /* Touch target */
+            width: 100%;
+        }
+
+        @media (min-width: 640px) {
+            .btn { width: auto; }
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            box-shadow: 0 4px 6px -1px rgba(0, 102, 255, 0.2);
+        }
+
+        .btn-primary:hover { background-color: var(--primary-dark); }
+
+        .btn-wa {
+            background-color: #25D366;
+            color: var(--bg-white);
+        }
+        
+        .btn-wa:hover { background-color: #1DA851; }
+
+        /* A - Attention (Hero) */
+        .hero {
+            background-color: var(--bg-light);
+            padding: var(--space-xl) 0 var(--space-lg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: #DBEAFE;
+            color: var(--primary-dark);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+        }
+
+        .hero h1 { margin-bottom: var(--space-md); }
+        .hero .text-lead { margin-bottom: var(--space-md); }
+
+        /* I - Interest (Problem Agitation) */
+        .problem-section {
+            background-color: var(--bg-white);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        @media (min-width: 768px) {
+            .problem-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .problem-card {
+            background: var(--bg-light);
+            padding: var(--space-md);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .problem-card h3 { color: var(--danger); font-size: 1.125rem; }
+
+        /* D - Desire (Transformation & Features) */
+        .solution-section {
+            background-color: var(--secondary);
+            color: var(--bg-white);
+        }
+
+        .solution-section h2, .solution-section h3 {
+            color: var(--bg-white);
+        }
+
+        .solution-section .text-lead {
+            color: #94A3B8;
+        }
+
+        .benefit-list {
+            list-style: none;
+            margin-top: var(--space-md);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-md);
+        }
+
+        @media (min-width: 768px) {
+            .benefit-list { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: rgba(255,255,255,0.05);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .benefit-icon {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Deliverables Grid */
+        .deliverables {
+            background-color: var(--bg-light);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+
+        @media (min-width: 640px) {
+            .deliverables-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .deliverable-item {
+            padding: 16px;
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        /* C - Conviction (Social Proof & Trust) */
+        .proof-section {
+            background-color: var(--bg-white);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        @media (min-width: 768px) {
+            .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .testimonial-card {
+            padding: var(--space-md);
+            background: var(--bg-light);
+            border-radius: 12px;
+            border: 1px dashed var(--text-muted); /* Dashed to indicate placeholder requirement */
+        }
+
+        .testimonial-placeholder-alert {
+            background: #FEF2F2;
+            color: #991B1B;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .testimonial-result {
+            font-size: 0.875rem;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Pricing Card */
+        .pricing-section {
+            background-color: var(--bg-light);
+            padding: var(--space-xl) 0;
+        }
+
+        .pricing-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: var(--space-lg) var(--space-md);
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .price-normal {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .price-promo {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary);
+            line-height: 1;
+            margin-bottom: var(--space-xs);
+        }
+
+        .price-note {
+            color: var(--success);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: var(--space-md) 0;
+        }
+
+        .badge {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .payment-methods {
+            margin-top: var(--space-sm);
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: var(--bg-white);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        details {
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+        }
+
+        details:first-of-type { border-top: 1px solid var(--border-color); }
+
+        summary {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--secondary);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker { display: none; }
+
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        details[open] summary::after { content: '−'; }
+
+        .faq-content {
+            padding-top: 16px;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: #94A3B8;
+            text-align: center;
+            padding: var(--space-md) 24px;
+            font-size: 0.875rem;
+        }</style>
+</head>
+<body>
+<style>/* PageFlow anti-blank */:is(.reveal,.is-hidden,.fade-in,.fade-up,.slide-in,.scroll-reveal,.animate-on-scroll,[data-animate],[data-aos],[class*="reveal"]){opacity:1!important;transform:none!important;visibility:visible!important;}</style>
+<!-- A - ATTENTION: Hero Section -->
+    <header class="hero">
+        <div class="container hero-content">
+            <span class="hero-badge">Workflow AI Khusus Digital Marketer & Freelancer</span>
+            <h1>Rilis Landing Page Penjualan dalam 45 Menit — Tanpa Stuck di Copywriting atau Mentok Desain</h1>
+            <p class="text-lead">Berhenti membuang waktu berhari-hari menatap layar kosong. Pelajari workflow end-to-end merakit website konversi tinggi menggunakan AI, dari riset angle jualan hingga halaman siap publish.</p>
+            <div style="margin-top: 32px;">
+                <a href="#pricing" class="btn btn-primary">Lihat Kurikulum & Ambil Diskon →</a>
+                <p style="margin-top: 12px; font-size: 0.875rem; color: var(--text-muted);">Akses instan setelah pembayaran. Tanpa biaya langganan.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- I - INTEREST: Problem Agitation -->
+    <main>
+        <section class="problem-section" id="problem">
+            <div class="container">
+                <div class="text-center" style="max-width: 700px; margin: 0 auto;">
+                    <h2>Bikin Web Itu Krusial, Tapi Kenapa Prosesnya Selalu Melelahkan?</h2>
+                    <p class="text-lead">Kamu tahu campaign butuh landing page yang kuat. Tapi di lapangan, prosesnya sering terhambat oleh masalah klasik ini:</p>
+                </div>
+                
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <h3>Blank Page Syndrome</h3>
+                        <p>Buka Google Docs, niatnya nulis headline jualan, tapi 2 jam berlalu cuma dapat satu paragraf yang kedengarannya kaku dan nggak meyakinkan.</p>
+                    </div>
+                    <div class="problem-card">
+                        <h3>Desain Template Pasaran</h3>
+                        <p>Pakai page builder tapi bingung nyusun struktur. Akhirnya pakai template bawaan yang dipakai ribuan orang lain, bikin brand kamu terlihat murahan.</p>
+                    </div>
+                    <div class="problem-card">
+                        <h3>Kehilangan Momentum</h3>
+                        <p>Karena proses bikin web lambat, kamu telat testing campaign iklan. Kompetitor sudah scale up, kamu masih sibuk revisi tombol dan warna background.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- D - DESIRE: Transformation & Solution -->
+        <section class="solution-section" id="solution">
+            <div class="container">
+                <div style="max-width: 800px;">
+                    <h2>Memperkenalkan: AI Websuite Class</h2>
+                    <p class="text-lead">Ini bukan sekadar kelas yang ngajarin "Cara pakai ChatGPT". Ini adalah blueprint sistematis. Satu-satunya panduan di Indonesia yang membedah workflow AI end-to-end khusus untuk memproduksi aset digital marketing.</p>
+                </div>
+
+                <ul class="benefit-list">
+                    <li class="benefit-item">
+                        <div class="benefit-icon">1</div>
+                        <div>
+                            <h3>Riset Angle dalam Hitungan Menit</h3>
+                            <p>Masukkan URL kompetitor atau deskripsi produk mentah ke prompt khusus kami. AI akan mengekstrak pain points audiens dan merumuskan angle jualan yang tajam, sehingga kamu punya fondasi argumen yang kuat sebelum menulis.</p>
+                        </div>
+                    </li>
+                    <li class="benefit-item">
+                        <div class="benefit-icon">2</div>
+                        <div>
+                            <h3>Copywriting Framework AIDCA Otomatis</h3>
+                            <p>Tinggalkan cara manual nulis dari nol. Gunakan template instruksi kami untuk membuat AI menyusun copy urut dari Headline penarik perhatian hingga Call-to-Action yang mendesak, siap di-copy-paste.</p>
+                        </div>
+                    </li>
+                    <li class="benefit-item">
+                        <div class="benefit-icon">3</div>
+                        <div>
+                            <h3>Visualisasi Struktur (Wireframing)</h3>
+                            <p>Ubah teks menjadi instruksi layout. Kamu akan belajar menerjemahkan copy AI menjadi panduan visual yang jelas: di mana taruh gambar, testimoni, dan tombol, sehingga proses di page builder tinggal eksekusi tanpa mikir desain lagi.</p>
+                        </div>
+                    </li>
+                    <li class="benefit-item">
+                        <div class="benefit-icon">4</div>
+                        <div>
+                            <h3>Scale Up Kapasitas Project</h3>
+                            <p>Dengan memangkas waktu pengerjaan dari 3 hari menjadi hitungan jam, kamu bisa menerima lebih banyak klien freelance atau meluncurkan lebih banyak penawaran produk sendiri dalam minggu yang sama.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="deliverables">
+            <div class="container">
+                <h2 class="text-center">Fasilitas yang Langsung Kamu Dapatkan Hari Ini</h2>
+                <div class="deliverables-grid">
+                    <div class="deliverable-item">
+                        <span style="color: var(--primary);">✓</span> Akses Lifetime ke Member Area (LMS Rapi)
+                    </div>
+                    <div class="deliverable-item">
+                        <span style="color: var(--primary);">✓</span> 25+ Video Modul Praktik End-to-End
+                    </div>
+                    <div class="deliverable-item">
+                        <span style="color: var(--primary);">✓</span> Library Prompt Copywriting Siap Copas
+                    </div>
+                    <div class="deliverable-item">
+                        <span style="color: var(--primary);">✓</span> Template Wireframe Landing Page
+                    </div>
+                    <div class="deliverable-item">
+                        <span style="color: var(--primary);">✓</span> Grup Komunitas & Support Tanya Jawab
+                    </div>
+                    <div class="deliverable-item">
+                        <span style="color: var(--primary);">✓</span> Gratis Update Materi Selamanya
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- C - CONVICTION: Social Proof -->
+        <section class="proof-section" id="proof">
+            <div class="container">
+                <div class="text-center">
+                    <h2>Hasil Nyata dari Workflow Ini</h2>
+                    <p class="text-lead">Mereka sudah memangkas waktu kerja dan meningkatkan output berkat bantuan AI.</p>
+                </div>
+
+                <div class="testimonial-grid">
+                    <!-- TESTIMONIAL 1 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-placeholder-alert">
+                            [ISI DENGAN SCREENSHOT/TEKS TESTIMONI ASLI]
+                        </div>
+                        <p class="testimonial-content">"Sebelumnya butuh waktu seminggu buat ngerjain 1 web klien dari riset sampai live. Pakai workflow di kelas ini, kemarin saya berhasil rilis 2 landing page dalam 3 hari. Klien puas karena copy-nya ngena banget, padahal 80% di-generate AI pakai prompt dari kelas."</p>
+                        <div>
+                            <div class="testimonial-author">[NAMA MEMBER ASLI], Freelance Web Designer</div>
+                            <div class="testimonial-result">Hasil: Waktu pengerjaan turun 50%</div>
+                        </div>
+                    </div>
+
+                    <!-- TESTIMONIAL 2 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-placeholder-alert">
+                            [ISI DENGAN SCREENSHOT/TEKS TESTIMONI ASLI]
+                        </div>
+                        <p class="testimonial-content">"Saya bukan copywriter, sering blank kalau disuruh nulis penawaran. Template prompt AIDCA di modul 3 bener-bener nyelamatin. Tinggal masukin fitur produk, AI langsung buatin urutan narasi yang logis. Konversi leads minggu ini naik kerasa banget."</p>
+                        <div>
+                            <div class="testimonial-author">[NAMA MEMBER ASLI], Pemilik Bisnis Online</div>
+                            <div class="testimonial-result">Hasil: Konversi campaign meningkat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trust-badges">
+                    <div class="badge">🛡️ 100% Modul Original</div>
+                    <div class="badge">⚡ Akses Instan via Email</div>
+                    <div class="badge">🔄 Update Materi Gratis</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- A - ACTION: Pricing & Checkout -->
+        <section class="pricing-section" id="pricing">
+            <div class="container">
+                <div class="pricing-card">
+                    <h2>Mulai Hemat Waktu Kerjamu Hari Ini</h2>
+                    <p>Dapatkan blueprint lengkap menguasai AI untuk pembuatan website. Bayar sekali, akses seumur hidup.</p>
+                    
+                    <div style="margin: 32px 0;">
+                        <span class="price-normal">Harga Normal: Rp 999.000</span>
+                        <div class="price-promo">Rp 299.000</div>
+                        <div class="price-note">Promo Terbatas - Hemat Rp 700.000</div>
+                    </div>
+
+                    <a href="#" class="btn btn-primary" style="font-size: 1.25rem;">Daftar Sekarang & Mulai Belajar →</a>
+                    
+                    <div class="payment-methods">
+                        <p style="margin-bottom: 8px; margin-top: 16px;">Pembayaran Aman & Otomatis via:</p>
+                        <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                            <!-- Simple text representation for payment badges to avoid external images -->
+                            <span style="border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: #0f172a;">BCA</span>
+                            <span style="border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: #0f172a;">Mandiri</span>
+                            <span style="border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: #0f172a;">QRIS</span>
+                            <span style="border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: #00AA13;">GoPay</span>
+                            <span style="border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: #4C3494;">OVO</span>
+                            <span style="border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: #EE4D2D;">ShopeePay</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section" id="faq">
+            <div class="container">
+                <h2 class="text-center" style="margin-bottom: var(--space-md);">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+                
+                <details>
+                    <summary>Apakah saya butuh skill coding untuk ikut kelas ini?</summary>
+                    <div class="faq-content">
+                        Tidak sama sekali. Kelas ini fokus pada penggunaan AI untuk riset, copywriting, dan struktur (wireframing). Untuk eksekusi pembuatan web, kita asumsikan Anda menggunakan platform no-code / page builder seperti WordPress (Elementor), Berdu, Sejoli, atau platform serupa yang menggunakan sistem drag-and-drop.
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Apakah tools AI yang diajarkan berbayar?</summary>
+                    <div class="faq-content">
+                        Workflow dan prompt yang diajarkan dirancang agar bisa berjalan maksimal menggunakan versi gratis dari AI seperti ChatGPT (versi 3.5/4o-mini) atau Claude. Jika Anda punya versi berbayar tentu lebih baik, tapi versi gratis sudah sangat cukup untuk mempraktekkan semua materi.
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Berapa lama batas waktu akses materinya?</summary>
+                    <div class="faq-content">
+                        Akses materi bersifat lifetime (seumur hidup) selama platform kami beroperasi. Anda hanya perlu membayar satu kali di awal, tanpa ada biaya langganan bulanan atau tahunan.
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Apakah kelas ini cocok untuk pemula yang belum pernah bikin web?</summary>
+                    <div class="faq-content">
+                        Sangat cocok. Justru dengan bantuan AI, pemula tidak perlu pusing memikirkan kata-kata jualan dari nol. Kelas ini akan menuntun Anda langkah demi langkah mengumpulkan materi sebelum merakitnya menjadi website utuh.
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Kalau ada kendala saat praktek, apakah ada tempat bertanya?</summary>
+                    <div class="faq-content">
+                        Tentu. Anda akan mendapatkan akses ke grup komunitas khusus member. Anda bisa berdiskusi, bertanya soal prompt yang mentok, atau meminta feedback hasil landing page Anda kepada tim support dan member lainnya.
+                    </div>
+                </details>
+
+                <div style="text-align: center; margin-top: var(--space-lg);">
+                    <p style="margin-bottom: 16px;">Masih ada pertanyaan spesifik?</p>
+                    <a href="https://wa.me/6281234567890?text=Halo%20Admin,%20saya%20mau%20tanya%20tentang%20AI%20Websuite%20Class" target="_blank" class="btn btn-wa" style="width: auto;">
+                        Chat Admin via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 AI Websuite Class. All rights reserved.</p>
+            <p style="margin-top: 8px; font-size: 0.75rem;">This site is not a part of the Facebook website or Facebook Inc. Additionally, This site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.</p>
+        </div>
+    </footer>
+<script>// JS interaktif dasar untuk fungsionalitas murni (tanpa animasi visual)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scroll untuk anchor links (UX dasar)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({
+                            behavior: 'auto' // Statis sesuai rule "tanpa animasi", langsung lompat
+                        });
+                        // Set focus for accessibility
+                        targetElement.setAttribute('tabindex', '-1');
+                        targetElement.focus();
+                    }
+                });
+            });
+        });</script>
+</body>
+</html>
